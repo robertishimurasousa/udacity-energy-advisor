@@ -1,0 +1,21 @@
+{
+  "name": "Udacity • EcoHome Energy Advisor",
+  "dockerComposeFile": "compose.yaml",
+  "service": "energy-advisor",
+  "runServices": ["energy-advisor"],
+  "shutdownAction": "none",
+  "workspaceFolder": "/workspaces/udacity-energy-advisor",
+  "remoteEnv": {
+    "VIRTUAL_ENV": "/home/vscode/.venvs/energy-advisor",
+    "PATH": "/home/vscode/.venvs/energy-advisor/bin:${containerEnv:PATH}"
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "python.defaultInterpreterPath": "/home/vscode/.venvs/energy-advisor/bin/python"
+      }
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "waitFor": "postCreateCommand"
+}
